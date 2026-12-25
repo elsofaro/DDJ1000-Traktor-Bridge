@@ -32,4 +32,19 @@ The build produces `dist/DDJ-1000 Bridge.app`; the app embeds the Rust executabl
 
 The bridge listens only on 127.0.0.1:18765; TP3 uses /bpm, TP4 /bpm4. No telemetry or remote service. Local collection/cache files are read, not modified. QML install modifies only the selected app's D2.qml after verification and backup.
 
-See THIRD_PARTY_NOTICES.md. This is not an official AlphaTheta or Native Instruments product. Source licensing and photo redistribution are pending owner approval before public release; no copyrighted vendor application files or music library data are included.
+See THIRD_PARTY_NOTICES.md. This is not an official AlphaTheta or Native Instruments product. The illustrated guides use original photographs of the project owner’s controller, with permission. No vendor application files or music library data are included. Project license to be selected before public release.
+
+## Illustrated user guides
+
+- Traktor Pro 3: [English PDF](Traktor%203%20Pro/DDJ1000-Traktor3-User-Guide-1.1-EN.pdf) · [Русский PDF](Traktor%203%20Pro/DDJ1000-Traktor3-User-Guide-1.1-RU.pdf)
+- Traktor Pro 4: [English PDF](Traktor%204%20Pro/DDJ1000-Traktor4-User-Guide-1.1-EN.pdf) · [Русский PDF](Traktor%204%20Pro/DDJ1000-Traktor4-User-Guide-1.1-RU.pdf)
+
+PDF and offline HTML editions are also included in the downloadable macOS release package.
+
+## Support the project
+
+If this project is useful to you, you can support its development on Boosty. Donations are entirely optional.
+
+<a href="https://boosty.to/elsofaro"><img src="boosty-logo.svg" alt="Support the project on Boosty" width="162"></a>
+
+[boosty.to/elsofaro](https://boosty.to/elsofaro)

@@ -57,4 +57,5 @@ The unmodified MPL-2.0 crates are available as original source archives under th
 - DDJ-1000 hardware / MIDI reference: https://www.pioneerdj.com/en/product/dj-controllers/ddj-1000/
 - D2 QML activation workflow reference: https://github.com/lautrip/traktor-pio-link
 - Pioneer DJ / AlphaTheta and Native Instruments / Traktor are trademarks of their respective owners. Independent, unofficial project.
-- Vendor product photographs in the private illustrated documentation are not licensed by this project. Verify redistribution permission or replace with an original photo before publishing.
+- Illustrated controller photos: original photographs provided by the project owner and used with permission. Crops omit identifying surroundings and camera metadata.
+- Boosty logo: official brand design, used unmodified to identify the voluntary support service. Guidelines: https://boosty.to/app/brand ; asset source: https://commons.wikimedia.org/wiki/File:Boosty_logo.svg . Boosty is a trademark of its respective owner.

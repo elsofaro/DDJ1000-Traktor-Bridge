@@ -12,3 +12,11 @@
 8. Проверьте индикаторы QML, HID и получения данных в приложении, затем загрузите трек. Для завершения Stop Bridge.
 
 Сборка универсальная (Apple Silicon и Intel, Intel проверен через Rosetta). Без официальной связи с AlphaTheta или Native Instruments. Адаптация для Windows и Pattern Player пока не включена.
+
+## Поддержка проекта
+
+Если проект оказался полезен, можно поддержать его развитие на Boosty. Поддержка добровольная.
+
+<a href="https://boosty.to/elsofaro"><img src="boosty-logo.svg" alt="Поддержать проект на Boosty" width="162"></a>
+
+[boosty.to/elsofaro](https://boosty.to/elsofaro)
