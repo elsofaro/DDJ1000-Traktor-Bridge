@@ -2,7 +2,7 @@
 
 ## Download & install
 
-1. Download **[DDJ-1000 Bridge.zip](https://github.com/elsofaro/DDJ1000-Traktor-Bridge/releases)** from the release Assets and unzip it. Open `DDJ-1000 Bridge.app`.
+1. Download **[DDJ-1000 Bridge.zip](https://github.com/elsofaro/DDJ1000-Traktor-Bridge/raw/refs/heads/main/DDJ-1000%20Bridge.zip)** and unzip it. ([File page](https://github.com/elsofaro/DDJ1000-Traktor-Bridge/blob/main/DDJ-1000%20Bridge.zip), if you prefer the GitHub download button.) Open `DDJ-1000 Bridge.app`.
 2. Download the TSI for your version of Traktor:
    - **[Traktor Pro 3 — DDJ1000-Traktor3-1.1.tsi](https://github.com/elsofaro/DDJ1000-Traktor-Bridge/blob/main/mappings/Traktor%203%20Pro/DDJ1000-Traktor3-1.1.tsi)**
    - **[Traktor Pro 4 — DDJ1000-Traktor4-1.1.tsi](https://github.com/elsofaro/DDJ1000-Traktor-Bridge/blob/main/mappings/Traktor%204%20Pro/DDJ1000-Traktor4-1.1.tsi)**
@@ -51,7 +51,15 @@ See THIRD_PARTY_NOTICES.md. This is not an official AlphaTheta or Native Instrum
 - Traktor Pro 3: [English PDF](docs/Traktor%203%20Pro/DDJ1000-Traktor3-User-Guide-1.1-EN.pdf) · [Русский PDF](docs/Traktor%203%20Pro/DDJ1000-Traktor3-User-Guide-1.1-RU.pdf)
 - Traktor Pro 4: [English PDF](docs/Traktor%204%20Pro/DDJ1000-Traktor4-User-Guide-1.1-EN.pdf) · [Русский PDF](docs/Traktor%204%20Pro/DDJ1000-Traktor4-User-Guide-1.1-RU.pdf)
 
-PDF and offline HTML editions are also included in the downloadable macOS release package.
+PDF editions are available above. The app download is separate from the version-specific TSI mappings.
+
+## Frequently asked questions / Частые вопросы
+
+**Can I use a Pioneer DDJ-1000 with Traktor Pro 4 or Traktor Pro 3 and make the jog wheel displays work?** Yes. This free, unofficial macOS bridge supplies the jog display with waveform, beatgrid, BPM, playback position, remaining time, key and hot cue information, while the separate TSI handles MIDI mapping. It supports the DDJ-1000, not the DDJ-1000SRT. Tested versions are Traktor Pro 3.11.1 and Pro 4.5.0.
+
+**Do I need Bome MIDI Translator, Python, FFmpeg or Rust to use the ready-made app?** No. Download the ZIP and the appropriate TSI; the GUI includes the bridge. Install its QML once and activate the virtual Traktor Kontrol D2 entry.
+
+**Как подключить Pioneer DDJ-1000 к Traktor Pro 3 или 4, чтобы работали дисплеи на джогах и waveform?** Скачайте приложение для macOS и TSI для нужной версии. Запустите мост, установите QML, добавьте виртуальное устройство Traktor Kontrol D2 и подключите MIDI-порты DDJ-1000 в Controller Manager. Подробные инструкции на русском и английском доступны выше. Физический D2 не требуется.
 
 ## Support the project
 
