@@ -1,5 +1,17 @@
 # DDJ-1000 Bridge for Traktor — 1.1
 
+## Download & install
+
+1. Download **[DDJ-1000 Bridge.zip](https://github.com/elsofaro/DDJ1000-Traktor-Bridge/releases)** from the release Assets and unzip it. Open `DDJ-1000 Bridge.app`.
+2. Download the TSI for your version of Traktor:
+   - **[Traktor Pro 3 — DDJ1000-Traktor3-1.1.tsi](https://github.com/elsofaro/DDJ1000-Traktor-Bridge/blob/main/mappings/Traktor%203%20Pro/DDJ1000-Traktor3-1.1.tsi)**
+   - **[Traktor Pro 4 — DDJ1000-Traktor4-1.1.tsi](https://github.com/elsofaro/DDJ1000-Traktor-Bridge/blob/main/mappings/Traktor%204%20Pro/DDJ1000-Traktor4-1.1.tsi)**
+   
+   On the TSI page, click **Download raw file** to save it.
+3. In the Bridge app, select Traktor 3 or 4, install QML if needed and start the bridge. Import the matching TSI in Traktor. Follow the illustrated setup instructions below (including the D2 activation and audio routing).
+
+**No Rust, Xcode, Python or FFmpeg installation is required to run the ready-made app.**
+
 An unofficial macOS integration for the Pioneer DJ DDJ-1000 (not DDJ-1000SRT), built with a standalone Rust core and native SwiftUI interface. No Python, FFmpeg or additional runtime packages.
 
 ## Supported and tested
