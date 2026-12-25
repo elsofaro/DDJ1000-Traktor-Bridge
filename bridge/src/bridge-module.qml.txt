@@ -1,0 +1,253 @@
+  // DDJ1000: local BPM, tempo, remaining time and Camelot bridge for decks A, B, C and D.
+  Module
+  {
+    Item
+    {
+      id: ddj1000BpmBridge
+      property var lastKeys: ["", "", "", ""]
+      property int heartbeat: 0
+
+      AppProperty { id: ddj1000BpmA; path: "app.traktor.decks.1.tempo.true_bpm" }
+      AppProperty { id: ddj1000BpmB; path: "app.traktor.decks.2.tempo.true_bpm" }
+      AppProperty { id: ddj1000TempoA; path: "app.traktor.decks.1.tempo.tempo_for_display" }
+      AppProperty { id: ddj1000TempoB; path: "app.traktor.decks.2.tempo.tempo_for_display" }
+      AppProperty { id: ddj1000LengthA; path: "app.traktor.decks.1.track.content.track_length" }
+      AppProperty { id: ddj1000LengthB; path: "app.traktor.decks.2.track.content.track_length" }
+      AppProperty { id: ddj1000ElapsedA; path: "app.traktor.decks.1.track.player.elapsed_time" }
+      AppProperty { id: ddj1000ElapsedB; path: "app.traktor.decks.2.track.player.elapsed_time" }
+
+      AppProperty { id: ddj1000KeyA; path: "app.traktor.decks.1.track.key.final_id" }
+      AppProperty { id: ddj1000KeyB; path: "app.traktor.decks.2.track.key.final_id" }
+      AppProperty { id: ddj1000AdjustA; path: "app.traktor.decks.1.track.key.adjust" }
+      AppProperty { id: ddj1000AdjustB; path: "app.traktor.decks.2.track.key.adjust" }
+      AppProperty { id: ddj1000LockA; path: "app.traktor.decks.1.track.key.lock_enabled" }
+      AppProperty { id: ddj1000LockB; path: "app.traktor.decks.2.track.key.lock_enabled" }
+      AppProperty { id: ddj1000LoadedA; path: "app.traktor.decks.1.is_loaded" }
+      AppProperty { id: ddj1000LoadedB; path: "app.traktor.decks.2.is_loaded" }
+
+      AppProperty { id: ddj1000OriginalA; path: "app.traktor.decks.1.content.key_index" }
+      AppProperty { id: ddj1000OriginalB; path: "app.traktor.decks.2.content.key_index" }
+      AppProperty { id: ddj1000MusicalA; path: "app.traktor.decks.1.content.musical_key" }
+      AppProperty { id: ddj1000MusicalB; path: "app.traktor.decks.2.content.musical_key" }
+
+      AppProperty { id: ddj1000TitleA; path: "app.traktor.decks.1.content.title" }
+      AppProperty { id: ddj1000ArtistA; path: "app.traktor.decks.1.content.artist" }
+      AppProperty { id: ddj1000PlayingA; path: "app.traktor.decks.1.play" }
+      AppProperty { id: ddj1000ActiveCueA; path: "app.traktor.decks.1.track.cue.active.start_pos" }
+      AppProperty { id: ddj1000ActiveTypeA; path: "app.traktor.decks.1.track.cue.active.type" }
+      AppProperty { id: ddj1000CuePosA1; path: "app.traktor.decks.1.track.cue.hotcues.1.start_pos" }
+      AppProperty { id: ddj1000CueExistsA1; path: "app.traktor.decks.1.track.cue.hotcues.1.exists" }
+      AppProperty { id: ddj1000CuePosA2; path: "app.traktor.decks.1.track.cue.hotcues.2.start_pos" }
+      AppProperty { id: ddj1000CueExistsA2; path: "app.traktor.decks.1.track.cue.hotcues.2.exists" }
+      AppProperty { id: ddj1000CuePosA3; path: "app.traktor.decks.1.track.cue.hotcues.3.start_pos" }
+      AppProperty { id: ddj1000CueExistsA3; path: "app.traktor.decks.1.track.cue.hotcues.3.exists" }
+      AppProperty { id: ddj1000CuePosA4; path: "app.traktor.decks.1.track.cue.hotcues.4.start_pos" }
+      AppProperty { id: ddj1000CueExistsA4; path: "app.traktor.decks.1.track.cue.hotcues.4.exists" }
+      AppProperty { id: ddj1000CuePosA5; path: "app.traktor.decks.1.track.cue.hotcues.5.start_pos" }
+      AppProperty { id: ddj1000CueExistsA5; path: "app.traktor.decks.1.track.cue.hotcues.5.exists" }
+      AppProperty { id: ddj1000CuePosA6; path: "app.traktor.decks.1.track.cue.hotcues.6.start_pos" }
+      AppProperty { id: ddj1000CueExistsA6; path: "app.traktor.decks.1.track.cue.hotcues.6.exists" }
+      AppProperty { id: ddj1000CuePosA7; path: "app.traktor.decks.1.track.cue.hotcues.7.start_pos" }
+      AppProperty { id: ddj1000CueExistsA7; path: "app.traktor.decks.1.track.cue.hotcues.7.exists" }
+      AppProperty { id: ddj1000CuePosA8; path: "app.traktor.decks.1.track.cue.hotcues.8.start_pos" }
+      AppProperty { id: ddj1000CueExistsA8; path: "app.traktor.decks.1.track.cue.hotcues.8.exists" }
+      AppProperty { id: ddj1000TitleB; path: "app.traktor.decks.2.content.title" }
+      AppProperty { id: ddj1000ArtistB; path: "app.traktor.decks.2.content.artist" }
+      AppProperty { id: ddj1000PlayingB; path: "app.traktor.decks.2.play" }
+      AppProperty { id: ddj1000ActiveCueB; path: "app.traktor.decks.2.track.cue.active.start_pos" }
+      AppProperty { id: ddj1000ActiveTypeB; path: "app.traktor.decks.2.track.cue.active.type" }
+      AppProperty { id: ddj1000CuePosB1; path: "app.traktor.decks.2.track.cue.hotcues.1.start_pos" }
+      AppProperty { id: ddj1000CueExistsB1; path: "app.traktor.decks.2.track.cue.hotcues.1.exists" }
+      AppProperty { id: ddj1000CuePosB2; path: "app.traktor.decks.2.track.cue.hotcues.2.start_pos" }
+      AppProperty { id: ddj1000CueExistsB2; path: "app.traktor.decks.2.track.cue.hotcues.2.exists" }
+      AppProperty { id: ddj1000CuePosB3; path: "app.traktor.decks.2.track.cue.hotcues.3.start_pos" }
+      AppProperty { id: ddj1000CueExistsB3; path: "app.traktor.decks.2.track.cue.hotcues.3.exists" }
+      AppProperty { id: ddj1000CuePosB4; path: "app.traktor.decks.2.track.cue.hotcues.4.start_pos" }
+      AppProperty { id: ddj1000CueExistsB4; path: "app.traktor.decks.2.track.cue.hotcues.4.exists" }
+      AppProperty { id: ddj1000CuePosB5; path: "app.traktor.decks.2.track.cue.hotcues.5.start_pos" }
+      AppProperty { id: ddj1000CueExistsB5; path: "app.traktor.decks.2.track.cue.hotcues.5.exists" }
+      AppProperty { id: ddj1000CuePosB6; path: "app.traktor.decks.2.track.cue.hotcues.6.start_pos" }
+      AppProperty { id: ddj1000CueExistsB6; path: "app.traktor.decks.2.track.cue.hotcues.6.exists" }
+      AppProperty { id: ddj1000CuePosB7; path: "app.traktor.decks.2.track.cue.hotcues.7.start_pos" }
+      AppProperty { id: ddj1000CueExistsB7; path: "app.traktor.decks.2.track.cue.hotcues.7.exists" }
+      AppProperty { id: ddj1000CuePosB8; path: "app.traktor.decks.2.track.cue.hotcues.8.start_pos" }
+      AppProperty { id: ddj1000CueExistsB8; path: "app.traktor.decks.2.track.cue.hotcues.8.exists" }
+
+      AppProperty { id: ddj1000GridOffsetA; path: "app.traktor.decks.1.content.grid_offset" }
+      AppProperty { id: ddj1000GridBpmA; path: "app.traktor.decks.1.tempo.base_bpm" }
+      AppProperty { id: ddj1000GridOffsetB; path: "app.traktor.decks.2.content.grid_offset" }
+      AppProperty { id: ddj1000GridBpmB; path: "app.traktor.decks.2.tempo.base_bpm" }
+      AppProperty { id: ddj1000MasterId; path: "app.traktor.masterclock.source_id" }
+      AppProperty { id: ddj1000SyncA; path: "app.traktor.decks.1.sync.enabled" }
+      AppProperty { id: ddj1000SyncB; path: "app.traktor.decks.2.sync.enabled" }
+      AppProperty { id: ddj1000LoopActiveA; path: "app.traktor.decks.1.loop.active" }
+      AppProperty { id: ddj1000LoopLengthA; path: "app.traktor.decks.1.track.cue.active.length" }
+      AppProperty { id: ddj1000LoopActiveB; path: "app.traktor.decks.2.loop.active" }
+      AppProperty { id: ddj1000LoopLengthB; path: "app.traktor.decks.2.track.cue.active.length" }
+      AppProperty { id: ddj1000XmlA; path: "app.traktor.decks.1.content.xml" }
+      AppProperty { id: ddj1000XmlB; path: "app.traktor.decks.2.content.xml" }
+      AppProperty { id: ddj1000PathA; path: "app.traktor.decks.1.track.content.file_path" }
+      AppProperty { id: ddj1000PathB; path: "app.traktor.decks.2.track.content.file_path" }
+      AppProperty { id: ddj1000AltPathA; path: "app.traktor.decks.1.content.file_path" }
+      AppProperty { id: ddj1000AltPathB; path: "app.traktor.decks.2.content.file_path" }
+      AppProperty { id: ddj1000AltXmlA; path: "app.traktor.decks.1.track.content.xml" }
+      AppProperty { id: ddj1000AltXmlB; path: "app.traktor.decks.2.track.content.xml" }
+      AppProperty { id: ddj1000BpmC; path: "app.traktor.decks.3.tempo.true_bpm" }
+      AppProperty { id: ddj1000TempoC; path: "app.traktor.decks.3.tempo.tempo_for_display" }
+      AppProperty { id: ddj1000LengthC; path: "app.traktor.decks.3.track.content.track_length" }
+      AppProperty { id: ddj1000ElapsedC; path: "app.traktor.decks.3.track.player.elapsed_time" }
+      AppProperty { id: ddj1000KeyC; path: "app.traktor.decks.3.track.key.final_id" }
+      AppProperty { id: ddj1000AdjustC; path: "app.traktor.decks.3.track.key.adjust" }
+      AppProperty { id: ddj1000LockC; path: "app.traktor.decks.3.track.key.lock_enabled" }
+      AppProperty { id: ddj1000LoadedC; path: "app.traktor.decks.3.is_loaded" }
+      AppProperty { id: ddj1000OriginalC; path: "app.traktor.decks.3.content.key_index" }
+      AppProperty { id: ddj1000MusicalC; path: "app.traktor.decks.3.content.musical_key" }
+      AppProperty { id: ddj1000TitleC; path: "app.traktor.decks.3.content.title" }
+      AppProperty { id: ddj1000ArtistC; path: "app.traktor.decks.3.content.artist" }
+      AppProperty { id: ddj1000PlayingC; path: "app.traktor.decks.3.play" }
+      AppProperty { id: ddj1000ActiveCueC; path: "app.traktor.decks.3.track.cue.active.start_pos" }
+      AppProperty { id: ddj1000ActiveTypeC; path: "app.traktor.decks.3.track.cue.active.type" }
+      AppProperty { id: ddj1000CuePosC1; path: "app.traktor.decks.3.track.cue.hotcues.1.start_pos" }
+      AppProperty { id: ddj1000CueExistsC1; path: "app.traktor.decks.3.track.cue.hotcues.1.exists" }
+      AppProperty { id: ddj1000CuePosC2; path: "app.traktor.decks.3.track.cue.hotcues.2.start_pos" }
+      AppProperty { id: ddj1000CueExistsC2; path: "app.traktor.decks.3.track.cue.hotcues.2.exists" }
+      AppProperty { id: ddj1000CuePosC3; path: "app.traktor.decks.3.track.cue.hotcues.3.start_pos" }
+      AppProperty { id: ddj1000CueExistsC3; path: "app.traktor.decks.3.track.cue.hotcues.3.exists" }
+      AppProperty { id: ddj1000CuePosC4; path: "app.traktor.decks.3.track.cue.hotcues.4.start_pos" }
+      AppProperty { id: ddj1000CueExistsC4; path: "app.traktor.decks.3.track.cue.hotcues.4.exists" }
+      AppProperty { id: ddj1000CuePosC5; path: "app.traktor.decks.3.track.cue.hotcues.5.start_pos" }
+      AppProperty { id: ddj1000CueExistsC5; path: "app.traktor.decks.3.track.cue.hotcues.5.exists" }
+      AppProperty { id: ddj1000CuePosC6; path: "app.traktor.decks.3.track.cue.hotcues.6.start_pos" }
+      AppProperty { id: ddj1000CueExistsC6; path: "app.traktor.decks.3.track.cue.hotcues.6.exists" }
+      AppProperty { id: ddj1000CuePosC7; path: "app.traktor.decks.3.track.cue.hotcues.7.start_pos" }
+      AppProperty { id: ddj1000CueExistsC7; path: "app.traktor.decks.3.track.cue.hotcues.7.exists" }
+      AppProperty { id: ddj1000CuePosC8; path: "app.traktor.decks.3.track.cue.hotcues.8.start_pos" }
+      AppProperty { id: ddj1000CueExistsC8; path: "app.traktor.decks.3.track.cue.hotcues.8.exists" }
+      AppProperty { id: ddj1000GridOffsetC; path: "app.traktor.decks.3.content.grid_offset" }
+      AppProperty { id: ddj1000GridBpmC; path: "app.traktor.decks.3.tempo.base_bpm" }
+      AppProperty { id: ddj1000SyncC; path: "app.traktor.decks.3.sync.enabled" }
+      AppProperty { id: ddj1000LoopActiveC; path: "app.traktor.decks.3.loop.active" }
+      AppProperty { id: ddj1000LoopLengthC; path: "app.traktor.decks.3.track.cue.active.length" }
+      AppProperty { id: ddj1000XmlC; path: "app.traktor.decks.3.content.xml" }
+      AppProperty { id: ddj1000PathC; path: "app.traktor.decks.3.track.content.file_path" }
+      AppProperty { id: ddj1000AltPathC; path: "app.traktor.decks.3.content.file_path" }
+      AppProperty { id: ddj1000AltXmlC; path: "app.traktor.decks.3.track.content.xml" }
+      AppProperty { id: ddj1000BpmD; path: "app.traktor.decks.4.tempo.true_bpm" }
+      AppProperty { id: ddj1000TempoD; path: "app.traktor.decks.4.tempo.tempo_for_display" }
+      AppProperty { id: ddj1000LengthD; path: "app.traktor.decks.4.track.content.track_length" }
+      AppProperty { id: ddj1000ElapsedD; path: "app.traktor.decks.4.track.player.elapsed_time" }
+      AppProperty { id: ddj1000KeyD; path: "app.traktor.decks.4.track.key.final_id" }
+      AppProperty { id: ddj1000AdjustD; path: "app.traktor.decks.4.track.key.adjust" }
+      AppProperty { id: ddj1000LockD; path: "app.traktor.decks.4.track.key.lock_enabled" }
+      AppProperty { id: ddj1000LoadedD; path: "app.traktor.decks.4.is_loaded" }
+      AppProperty { id: ddj1000OriginalD; path: "app.traktor.decks.4.content.key_index" }
+      AppProperty { id: ddj1000MusicalD; path: "app.traktor.decks.4.content.musical_key" }
+      AppProperty { id: ddj1000TitleD; path: "app.traktor.decks.4.content.title" }
+      AppProperty { id: ddj1000ArtistD; path: "app.traktor.decks.4.content.artist" }
+      AppProperty { id: ddj1000PlayingD; path: "app.traktor.decks.4.play" }
+      AppProperty { id: ddj1000ActiveCueD; path: "app.traktor.decks.4.track.cue.active.start_pos" }
+      AppProperty { id: ddj1000ActiveTypeD; path: "app.traktor.decks.4.track.cue.active.type" }
+      AppProperty { id: ddj1000CuePosD1; path: "app.traktor.decks.4.track.cue.hotcues.1.start_pos" }
+      AppProperty { id: ddj1000CueExistsD1; path: "app.traktor.decks.4.track.cue.hotcues.1.exists" }
+      AppProperty { id: ddj1000CuePosD2; path: "app.traktor.decks.4.track.cue.hotcues.2.start_pos" }
+      AppProperty { id: ddj1000CueExistsD2; path: "app.traktor.decks.4.track.cue.hotcues.2.exists" }
+      AppProperty { id: ddj1000CuePosD3; path: "app.traktor.decks.4.track.cue.hotcues.3.start_pos" }
+      AppProperty { id: ddj1000CueExistsD3; path: "app.traktor.decks.4.track.cue.hotcues.3.exists" }
+      AppProperty { id: ddj1000CuePosD4; path: "app.traktor.decks.4.track.cue.hotcues.4.start_pos" }
+      AppProperty { id: ddj1000CueExistsD4; path: "app.traktor.decks.4.track.cue.hotcues.4.exists" }
+      AppProperty { id: ddj1000CuePosD5; path: "app.traktor.decks.4.track.cue.hotcues.5.start_pos" }
+      AppProperty { id: ddj1000CueExistsD5; path: "app.traktor.decks.4.track.cue.hotcues.5.exists" }
+      AppProperty { id: ddj1000CuePosD6; path: "app.traktor.decks.4.track.cue.hotcues.6.start_pos" }
+      AppProperty { id: ddj1000CueExistsD6; path: "app.traktor.decks.4.track.cue.hotcues.6.exists" }
+      AppProperty { id: ddj1000CuePosD7; path: "app.traktor.decks.4.track.cue.hotcues.7.start_pos" }
+      AppProperty { id: ddj1000CueExistsD7; path: "app.traktor.decks.4.track.cue.hotcues.7.exists" }
+      AppProperty { id: ddj1000CuePosD8; path: "app.traktor.decks.4.track.cue.hotcues.8.start_pos" }
+      AppProperty { id: ddj1000CueExistsD8; path: "app.traktor.decks.4.track.cue.hotcues.8.exists" }
+      AppProperty { id: ddj1000GridOffsetD; path: "app.traktor.decks.4.content.grid_offset" }
+      AppProperty { id: ddj1000GridBpmD; path: "app.traktor.decks.4.tempo.base_bpm" }
+      AppProperty { id: ddj1000SyncD; path: "app.traktor.decks.4.sync.enabled" }
+      AppProperty { id: ddj1000LoopActiveD; path: "app.traktor.decks.4.loop.active" }
+      AppProperty { id: ddj1000LoopLengthD; path: "app.traktor.decks.4.track.cue.active.length" }
+      AppProperty { id: ddj1000XmlD; path: "app.traktor.decks.4.content.xml" }
+      AppProperty { id: ddj1000PathD; path: "app.traktor.decks.4.track.content.file_path" }
+      AppProperty { id: ddj1000AltPathD; path: "app.traktor.decks.4.content.file_path" }
+      AppProperty { id: ddj1000AltXmlD; path: "app.traktor.decks.4.track.content.xml" }
+      function cueMs(pos, exists, len) { var t = Number(pos); return exists && isFinite(t) && t >= 0 && t <= len ? Math.round(t*1000) : -1 }
+
+      function keyName(current, original, fallback)
+      {
+        var names = ["C","Db","D","Eb","E","F","F#","G","Ab","A","Bb","B","Cm","Dbm","Dm","Ebm","Em","Fm","F#m","Gm","Abm","Am","Bbm","Bm"]
+        var c = (current === undefined || current === null || String(current).trim() === "") ? -1 : Number(current)
+        var o = (original === undefined || original === null || String(original).trim() === "") ? -1 : Number(original)
+        if (isFinite(c) && c >= 0 && c < 24 && Math.floor(c) === c) return names[c]
+        if (isFinite(o) && o >= 0 && o < 24 && Math.floor(o) === o) return names[o]
+        return String(fallback).trim()
+      }
+
+      function update(deck, value, ratio, length, elapsed, key, adjust, locked, loaded, original, fallback, title, artist, playing, activeCue, activeType, cueList, gridOffset, gridBpm, sync, masterId, loopActive, loopLength)
+      {
+        var bpm = Number(value)
+        if (!isFinite(bpm) || bpm < 0 || bpm > 999.9) bpm = 0
+        var pct = (Number(ratio)-1)*100
+        var text = keyName(key, original, fallback).replace(/♯/g, "#").replace(/♭/g, "b")
+        if (text.length > 12 || !/^[A-Ga-g0-9#bmMdDAB +\-]*$/.test(text)) text = ""
+        var shift = locked ? Math.max(-12, Math.min(12, Math.round(Number(adjust)*12))) : 0
+        if (!isFinite(shift)) shift = 0
+        var payload = { deck: deck, bpm: bpm, key_text: text, shift: shift, loaded: Number(length) > 0 ? 1 : 0 }
+        if (isFinite(pct) && pct >= -100.0001 && pct <= 100.0001) payload.tempo_pct = Math.max(-100, Math.min(100, pct))
+        var l = Number(length)
+        var e = Number(elapsed)
+        if (isFinite(l) && isFinite(e) && l >= 0 && e >= 0) payload.remaining_s = Math.max(0, Math.floor(l)-Math.floor(e))
+        var liveXml = String([ddj1000XmlA.value, ddj1000XmlB.value, ddj1000XmlC.value, ddj1000XmlD.value][deck-1])
+        var altXml = String([ddj1000AltXmlA.value, ddj1000AltXmlB.value, ddj1000AltXmlC.value, ddj1000AltXmlD.value][deck-1])
+        if (altXml.length > liveXml.length) liveXml = altXml
+        var matchId = /AUDIO_ID\s*=\s*["']([A-Za-z0-9+\/=]{340,350})["']/i.exec(liveXml)
+        if (!matchId) matchId = /<AUDIO_ID>\s*([A-Za-z0-9+\/=]{340,350})\s*<\/AUDIO_ID>/i.exec(liveXml)
+        payload.live_audio_id = matchId ? matchId[1] : ""
+        payload.live_xml_size = liveXml.length
+        var livePath = String([ddj1000PathA.value, ddj1000PathB.value, ddj1000PathC.value, ddj1000PathD.value][deck-1])
+        if (livePath === "undefined" || livePath === "null" || livePath === "") livePath = String([ddj1000AltPathA.value, ddj1000AltPathB.value, ddj1000AltPathC.value, ddj1000AltPathD.value][deck-1])
+        payload.live_file_uri = encodeURIComponent(livePath === "undefined" || livePath === "null" ? "" : livePath)
+        payload.title_uri = encodeURIComponent(String(title === undefined ? "" : title))
+        payload.artist_uri = encodeURIComponent(String(artist === undefined ? "" : artist))
+        payload.duration_ms = isFinite(l) && l > 0 ? Math.round(l*1000) : 0
+        payload.elapsed_ms = isFinite(e) && e >= 0 ? Math.max(0, Math.min(payload.duration_ms,Math.round(e*1000))) : 0
+        payload.playing = playing ? 1 : 0
+        payload.active_cue = cueMs(activeCue, Number(activeType) >= 0, l)
+        payload.cues = cueList.join(";")
+        var gb = Number(gridBpm), go = Number(gridOffset)
+        payload.grid_bpm_u = isFinite(gb) && gb > 0 && gb < 1000 ? Math.round(gb*1000000) : 0
+        payload.grid_offset_us = isFinite(go) && Math.abs(go)<16000000 ? Math.round(go*1000) : 0
+        payload.sync = sync ? 1 : 0
+        payload.master = Number(masterId) === deck-1 ? 1 : 0
+        var ls = Number(activeCue), ll = Number(loopLength)
+        var validLoop = loopActive && Number(activeType) === 5 && isFinite(ls) && isFinite(ll) && ls >= 0 && ll > 0 && ls+ll <= l+0.05
+        payload.loop_in = validLoop ? Math.round(ls*1000) : -1
+        payload.loop_out = validLoop ? Math.round(Math.min(l,ls+ll)*1000) : -1
+        var cacheKey = Math.round(bpm*10) + ":" + Math.round(pct*100) + ":" + payload.remaining_s + ":" + text + ":" + shift + ":" + payload.loaded + ":" + payload.title_uri + ":" + payload.artist_uri + ":" + payload.elapsed_ms + ":" + payload.playing + ":" + payload.active_cue + ":" + payload.cues + ":" + payload.grid_bpm_u + ":" + payload.grid_offset_us + ":" + payload.sync + ":" + payload.master + ":" + payload.loop_in + ":" + payload.loop_out
+        cacheKey += ":" + payload.live_audio_id + ":" + payload.live_xml_size + ":" + payload.live_file_uri
+        if (heartbeat !== 0 && cacheKey === lastKeys[deck-1]) return
+        lastKeys[deck-1] = cacheKey
+        var request = new XMLHttpRequest()
+        request.open("POST", "http://127.0.0.1:18765/bpm", true)
+        request.setRequestHeader("Content-Type", "application/json")
+        request.send(JSON.stringify(payload))
+      }
+
+      Timer
+      {
+        id: ddj1000BpmTimer
+        interval: 50
+        repeat: true
+        running: true
+        onTriggered:
+        {
+          ddj1000BpmBridge.update(1, ddj1000BpmA.value, ddj1000TempoA.value, ddj1000LengthA.value, ddj1000ElapsedA.value, ddj1000KeyA.value, ddj1000AdjustA.value, ddj1000LockA.value, ddj1000LoadedA.value, ddj1000OriginalA.value, ddj1000MusicalA.value, ddj1000TitleA.value, ddj1000ArtistA.value, ddj1000PlayingA.value, ddj1000ActiveCueA.value, ddj1000ActiveTypeA.value, [ddj1000BpmBridge.cueMs(ddj1000CuePosA1.value, ddj1000CueExistsA1.value, Number(ddj1000LengthA.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosA2.value, ddj1000CueExistsA2.value, Number(ddj1000LengthA.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosA3.value, ddj1000CueExistsA3.value, Number(ddj1000LengthA.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosA4.value, ddj1000CueExistsA4.value, Number(ddj1000LengthA.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosA5.value, ddj1000CueExistsA5.value, Number(ddj1000LengthA.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosA6.value, ddj1000CueExistsA6.value, Number(ddj1000LengthA.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosA7.value, ddj1000CueExistsA7.value, Number(ddj1000LengthA.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosA8.value, ddj1000CueExistsA8.value, Number(ddj1000LengthA.value))], ddj1000GridOffsetA.value, ddj1000GridBpmA.value, ddj1000SyncA.value, ddj1000MasterId.value, ddj1000LoopActiveA.value, ddj1000LoopLengthA.value)
+          ddj1000BpmBridge.update(2, ddj1000BpmB.value, ddj1000TempoB.value, ddj1000LengthB.value, ddj1000ElapsedB.value, ddj1000KeyB.value, ddj1000AdjustB.value, ddj1000LockB.value, ddj1000LoadedB.value, ddj1000OriginalB.value, ddj1000MusicalB.value, ddj1000TitleB.value, ddj1000ArtistB.value, ddj1000PlayingB.value, ddj1000ActiveCueB.value, ddj1000ActiveTypeB.value, [ddj1000BpmBridge.cueMs(ddj1000CuePosB1.value, ddj1000CueExistsB1.value, Number(ddj1000LengthB.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosB2.value, ddj1000CueExistsB2.value, Number(ddj1000LengthB.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosB3.value, ddj1000CueExistsB3.value, Number(ddj1000LengthB.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosB4.value, ddj1000CueExistsB4.value, Number(ddj1000LengthB.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosB5.value, ddj1000CueExistsB5.value, Number(ddj1000LengthB.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosB6.value, ddj1000CueExistsB6.value, Number(ddj1000LengthB.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosB7.value, ddj1000CueExistsB7.value, Number(ddj1000LengthB.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosB8.value, ddj1000CueExistsB8.value, Number(ddj1000LengthB.value))], ddj1000GridOffsetB.value, ddj1000GridBpmB.value, ddj1000SyncB.value, ddj1000MasterId.value, ddj1000LoopActiveB.value, ddj1000LoopLengthB.value)
+          ddj1000BpmBridge.update(3, ddj1000BpmC.value, ddj1000TempoC.value, ddj1000LengthC.value, ddj1000ElapsedC.value, ddj1000KeyC.value, ddj1000AdjustC.value, ddj1000LockC.value, ddj1000LoadedC.value, ddj1000OriginalC.value, ddj1000MusicalC.value, ddj1000TitleC.value, ddj1000ArtistC.value, ddj1000PlayingC.value, ddj1000ActiveCueC.value, ddj1000ActiveTypeC.value, [ddj1000BpmBridge.cueMs(ddj1000CuePosC1.value, ddj1000CueExistsC1.value, Number(ddj1000LengthC.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosC2.value, ddj1000CueExistsC2.value, Number(ddj1000LengthC.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosC3.value, ddj1000CueExistsC3.value, Number(ddj1000LengthC.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosC4.value, ddj1000CueExistsC4.value, Number(ddj1000LengthC.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosC5.value, ddj1000CueExistsC5.value, Number(ddj1000LengthC.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosC6.value, ddj1000CueExistsC6.value, Number(ddj1000LengthC.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosC7.value, ddj1000CueExistsC7.value, Number(ddj1000LengthC.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosC8.value, ddj1000CueExistsC8.value, Number(ddj1000LengthC.value))], ddj1000GridOffsetC.value, ddj1000GridBpmC.value, ddj1000SyncC.value, ddj1000MasterId.value, ddj1000LoopActiveC.value, ddj1000LoopLengthC.value)
+          ddj1000BpmBridge.update(4, ddj1000BpmD.value, ddj1000TempoD.value, ddj1000LengthD.value, ddj1000ElapsedD.value, ddj1000KeyD.value, ddj1000AdjustD.value, ddj1000LockD.value, ddj1000LoadedD.value, ddj1000OriginalD.value, ddj1000MusicalD.value, ddj1000TitleD.value, ddj1000ArtistD.value, ddj1000PlayingD.value, ddj1000ActiveCueD.value, ddj1000ActiveTypeD.value, [ddj1000BpmBridge.cueMs(ddj1000CuePosD1.value, ddj1000CueExistsD1.value, Number(ddj1000LengthD.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosD2.value, ddj1000CueExistsD2.value, Number(ddj1000LengthD.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosD3.value, ddj1000CueExistsD3.value, Number(ddj1000LengthD.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosD4.value, ddj1000CueExistsD4.value, Number(ddj1000LengthD.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosD5.value, ddj1000CueExistsD5.value, Number(ddj1000LengthD.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosD6.value, ddj1000CueExistsD6.value, Number(ddj1000LengthD.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosD7.value, ddj1000CueExistsD7.value, Number(ddj1000LengthD.value)), ddj1000BpmBridge.cueMs(ddj1000CuePosD8.value, ddj1000CueExistsD8.value, Number(ddj1000LengthD.value))], ddj1000GridOffsetD.value, ddj1000GridBpmD.value, ddj1000SyncD.value, ddj1000MasterId.value, ddj1000LoopActiveD.value, ddj1000LoopLengthD.value)
+          ddj1000BpmBridge.heartbeat = (ddj1000BpmBridge.heartbeat + 1) % 40
+        }
+      }
+    }
+  }

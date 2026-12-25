@@ -1,0 +1,7 @@
+.DS_Store
+/bridge/target/
+/build/
+/dist/
+*.log
+*.tmp
+*.nml
