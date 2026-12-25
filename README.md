@@ -44,7 +44,7 @@ The build produces `dist/DDJ-1000 Bridge.app`; the app embeds the Rust executabl
 
 The bridge listens only on 127.0.0.1:18765; TP3 uses /bpm, TP4 /bpm4. No telemetry or remote service. Local collection/cache files are read, not modified. QML install modifies only the selected app's D2.qml after verification and backup.
 
-See THIRD_PARTY_NOTICES.md. This is not an official AlphaTheta or Native Instruments product. The illustrated guides use original photographs of the project owner’s controller, with permission. No vendor application files or music library data are included. Project license to be selected before public release.
+See THIRD_PARTY_NOTICES.md. This is not an official AlphaTheta or Native Instruments product. The illustrated guides use original photographs of the project owner’s controller, with permission. No vendor application files or music library data are included. Project source code is licensed under [GNU GPL v3.0](LICENSE). Third-party dependencies retain their own licenses (see THIRD_PARTY_NOTICES.md).
 
 ## Illustrated user guides
 
